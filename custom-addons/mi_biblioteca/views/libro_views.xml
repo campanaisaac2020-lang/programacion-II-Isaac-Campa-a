@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_libro_list" model="ir.ui.view">
+        <field name="name">mi.biblioteca.libro.list</field>
+        <field name="model">mi.biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <list string="Libros"
+                  decoration-muted="estado == 'descatalogado'"
+                  decoration-warning="estado == 'agotado'"
+                  decoration-success="estado == 'disponible'"
+                  multi_edit="1">
+                <field name="titulo"/>
+                <field name="isbn" optional="show"/>
+                <field name="autor_id"/>
+                <field name="anio_publicacion" optional="show"/>
+                <field name="precio" sum="Valor total"/>
+                <field name="paginas" optional="hide"/>
+                <field name="estado" widget="badge"
+                       decoration-success="estado == 'disponible'"
+                       decoration-warning="estado == 'agotado'"
+                       decoration-danger="estado == 'descatalogado'"/>
+                <field name="disponible" optional="hide"/>
+                <button name="action_disponible"
+                        string=""
+                        title="Marcar disponible"
+                        type="object"
+                        icon="fa-check"
+                        invisible="estado == 'disponible'"
+                        class="btn-sm btn-success"/>
+                <button name="action_descatalogado"
+                        string=""
+                        title="Descatalogar"
+                        type="object"
+                        icon="fa-ban"
+                        confirm="¿Confirmar descatalogación?"
+                        invisible="estado == 'descatalogado'"
+                        class="btn-sm btn-danger"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_libro_form" model="ir.ui.view">
+        <field name="name">mi.biblioteca.libro.form</field>
+        <field name="model">mi.biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <form string="Libro">
+                <header>
+                    <button name="action_disponible"
+                            string="Marcar disponible"
+                            type="object"
+                            class="btn-primary"
+                            invisible="estado == 'disponible'"/>
+                    <button name="action_agotado"
+                            string="Marcar agotado"
+                            type="object"
+                            invisible="estado == 'agotado'"/>
+                    <button name="action_descatalogado"
+                            string="Descatalogar"
+                            type="object"
+                            confirm="¿Confirmar descatalogación?"
+                            invisible="estado == 'descatalogado'"/>
+                    <button name="action_borrador"
+                            string="Volver a borrador"
+                            type="object"
+                            invisible="estado == 'borrador'"/>
+                    <field name="estado" widget="statusbar"
+                           statusbar_visible="borrador,disponible,agotado"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="titulo"/>
+                        <h1>
+                            <field name="titulo"
+                                   placeholder="Título del libro..."
+                                   required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Información bibliográfica">
+                            <field name="isbn"/>
+                            <field name="autor_id"/>
+                            <field name="anio_publicacion"/>
+                            <field name="paginas"/>
+                        </group>
+                        <group string="Clasificación">
+                            <field name="precio"/>
+                            <field name="titulo_completo" readonly="1"/>
+                            <field name="disponible"
+                                   readonly="estado == 'descatalogado'"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_libro_kanban" model="ir.ui.view">
+        <field name="name">mi.biblioteca.libro.kanban</field>
+        <field name="model">mi.biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estado"
+                    class="o_kanban_small_column"
+                    records_draggable="1"
+                    quick_create="0">
+                <field name="titulo"/>
+                <field name="autor_id"/>
+                <field name="isbn"/>
+                <field name="precio"/>
+                <field name="estado"/>
+                <progressbar field="estado"
+                             colors='{"disponible": "success", "agotado": "warning", "descatalogado": "danger", "borrador": "secondary"}'/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <strong class="o_kanban_record_title">
+                                    <field name="titulo"/>
+                                </strong>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div t-if="record.autor_id.raw_value">
+                                    <i class="fa fa-user" title="Autor"/> <field name="autor_id"/>
+                                </div>
+                                <div t-if="record.isbn.raw_value">
+                                    ISBN: <field name="isbn"/>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <field name="precio" widget="monetary"
+                                       options="{'currency_field': False}"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_libro_search" model="ir.ui.view">
+        <field name="name">mi.biblioteca.libro.search</field>
+        <field name="model">mi.biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <search string="Buscar libros">
+                <field name="titulo" string="Título"
+                       filter_domain="['|', ('titulo', 'ilike', self),
+                                            ('titulo_completo', 'ilike', self)]"/>
+                <field name="isbn"/>
+                <field name="autor_id"/>
+                <separator/>
+                <filter string="Disponibles" name="filter_disponible"
+                        domain="[('estado', '=', 'disponible')]"/>
+                <filter string="Agotados" name="filter_agotado"
+                        domain="[('estado', '=', 'agotado')]"/>
+                <filter string="Descatalogados" name="filter_descatalogado"
+                        domain="[('estado', '=', 'descatalogado')]"/>
+                <filter string="Archivados" name="filter_archivados"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Autor" name="group_autor"
+                            context="{'group_by': 'autor_id'}"/>
+                    <filter string="Estado" name="group_estado"
+                            context="{'group_by': 'estado'}"/>
+                    <filter string="Año de publicación" name="group_anio"
+                            context="{'group_by': 'anio_publicacion'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_libro_pivot" model="ir.ui.view">
+        <field name="name">mi.biblioteca.libro.pivot</field>
+        <field name="model">mi.biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de libros">
+                <field name="autor_id" type="row"/>
+                <field name="estado" type="col"/>
+                <field name="paginas" type="measure"/>
+                <field name="precio" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_libro_graph" model="ir.ui.view">
+        <field name="name">mi.biblioteca.libro.graph</field>
+        <field name="model">mi.biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <graph string="Libros por estado" type="bar" stacked="1">
+                <field name="estado" type="row"/>
+                <field name="paginas" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_libros" model="ir.actions.act_window">
+        <field name="name">Libros</field>
+        <field name="res_model">mi.biblioteca.libro</field>
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="context">{'search_default_filter_disponible': 1}</field>
+        <field name="search_view_id" ref="view_libro_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Añade el primer libro</p>
+            <p>Registra libros y administra su disponibilidad desde el catálogo.</p>
+        </field>
+    </record>
+
+    <record id="view_autor_list" model="ir.ui.view">
+        <field name="name">mi.biblioteca.autor.list</field>
+        <field name="model">mi.biblioteca.autor</field>
+        <field name="arch" type="xml">
+            <list string="Autores">
+                <field name="nombre"/>
+                <field name="nacionalidad"/>
+                <field name="fecha_nacimiento"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_autor_form" model="ir.ui.view">
+        <field name="name">mi.biblioteca.autor.form</field>
+        <field name="model">mi.biblioteca.autor</field>
+        <field name="arch" type="xml">
+            <form string="Autor">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="nombre"/>
+                        <h1><field name="nombre" required="1"/></h1>
+                    </div>
+                    <group>
+                        <field name="nacionalidad"/>
+                        <field name="fecha_nacimiento"/>
+                        <field name="biografia"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_autores" model="ir.actions.act_window">
+        <field name="name">Autores</field>
+        <field name="res_model">mi.biblioteca.autor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_biblioteca_root"
+              name="Mi Biblioteca"
+              sequence="10"/>
+
+    <menuitem id="menu_biblioteca_libros"
+              name="Libros"
+              parent="menu_biblioteca_root"
+              action="action_libros"
+              sequence="10"/>
+
+    <menuitem id="menu_biblioteca_autores"
+              name="Autores"
+              parent="menu_biblioteca_root"
+              action="action_autores"
+              sequence="20"/>
+
+</odoo>
