@@ -1,0 +1,71 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="venta_celulares_celular_list">
+      <field name="name">venta.celulares.celular.list</field>
+      <field name="model">venta.celulares.celular</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="marca_id"/>
+          <field name="codigo"/>
+          <field name="gama"/>
+          <field name="precio"/>
+          <field name="estado"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="venta_celulares_celular_form">
+      <field name="name">venta.celulares.celular.form</field>
+      <field name="model">venta.celulares.celular</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <group>
+                <field name="name"/>
+                <field name="marca_id"/>
+                <field name="codigo"/>
+                <field name="gama"/>
+              </group>
+              <group>
+                <field name="precio"/>
+                <field name="estado"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Ventas">
+                <field name="venta_ids">
+                  <list>
+                    <field name="name"/>
+                    <field name="fecha"/>
+                    <field name="cliente"/>
+                    <field name="precio"/>
+                  </list>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="venta_celulares_celular_action">
+      <field name="name">Celulares</field>
+      <field name="res_model">venta.celulares.celular</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+      name="Celulares"
+      id="venta_celulares_menu_root"
+      sequence="10"/>
+
+    <menuitem
+      name="Catálogo"
+      id="venta_celulares_celular_menu"
+      parent="venta_celulares_menu_root"
+      action="venta_celulares_celular_action"
+      sequence="10"/>
+  </data>
+</odoo>

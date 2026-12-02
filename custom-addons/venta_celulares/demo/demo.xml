@@ -1,0 +1,48 @@
+<odoo>
+    <data>
+        <record id="marca_demo_samsung" model="venta.celulares.marca">
+            <field name="name">Samsung</field>
+            <field name="codigo">SAM</field>
+        </record>
+        <record id="marca_demo_xiaomi" model="venta.celulares.marca">
+            <field name="name">Xiaomi</field>
+            <field name="codigo">XIA</field>
+        </record>
+        <record id="marca_demo_apple" model="venta.celulares.marca">
+            <field name="name">Apple</field>
+            <field name="codigo">APL</field>
+        </record>
+
+        <record id="celular_demo_1" model="venta.celulares.celular">
+            <field name="marca_id" ref="marca_demo_samsung"/>
+            <field name="name">Galaxy A15</field>
+            <field name="codigo">CEL-001</field>
+            <field name="gama">baja</field>
+            <field name="precio">189.99</field>
+        </record>
+
+        <record id="celular_demo_2" model="venta.celulares.celular">
+            <field name="marca_id" ref="marca_demo_xiaomi"/>
+            <field name="name">Redmi Note 13</field>
+            <field name="codigo">CEL-002</field>
+            <field name="gama">media</field>
+            <field name="precio">249.00</field>
+        </record>
+
+        <record id="celular_demo_3" model="venta.celulares.celular">
+            <field name="marca_id" ref="marca_demo_apple"/>
+            <field name="name">iPhone 15</field>
+            <field name="codigo">CEL-003</field>
+            <field name="gama">alta</field>
+            <field name="precio">899.00</field>
+            <field name="estado">vendido</field>
+        </record>
+
+        <record id="venta_demo_1" model="venta.celulares.venta">
+            <field name="name">V-0001</field>
+            <field name="cliente">Juan Pérez</field>
+            <field name="celular_id" ref="celular_demo_3"/>
+            <field name="precio">899.00</field>
+        </record>
+    </data>
+</odoo>

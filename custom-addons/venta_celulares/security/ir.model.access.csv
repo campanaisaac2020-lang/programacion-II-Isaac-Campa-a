@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_venta_celulares_celular,venta.celulares.celular,model_venta_celulares_celular,base.group_user,1,1,1,1
+access_venta_celulares_celular_manager,venta.celulares.celular.manager,model_venta_celulares_celular,base.group_system,1,1,1,1
+access_venta_celulares_marca,venta.celulares.marca,model_venta_celulares_marca,base.group_user,1,1,1,1
+access_venta_celulares_venta,venta.celulares.venta,model_venta_celulares_venta,base.group_user,1,1,1,1

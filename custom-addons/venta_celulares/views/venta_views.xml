@@ -1,0 +1,52 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="venta_celulares_venta_list">
+      <field name="name">venta.celulares.venta.list</field>
+      <field name="model">venta.celulares.venta</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="fecha"/>
+          <field name="cliente"/>
+          <field name="celular_id"/>
+          <field name="precio" sum="Total"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="venta_celulares_venta_form">
+      <field name="name">venta.celulares.venta.form</field>
+      <field name="model">venta.celulares.venta</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <group>
+                <field name="name"/>
+                <field name="cliente"/>
+                <field name="fecha"/>
+              </group>
+              <group>
+                <field name="celular_id"/>
+                <field name="precio"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="venta_celulares_venta_action">
+      <field name="name">Ventas</field>
+      <field name="res_model">venta.celulares.venta</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+      name="Ventas"
+      id="venta_celulares_venta_menu"
+      parent="venta_celulares_menu_root"
+      action="venta_celulares_venta_action"
+      sequence="20"/>
+  </data>
+</odoo>
