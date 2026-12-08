@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: cómo se ve la tabla de Marca -->
+    <record id="chao" model="ir.ui.view">
+        <field name="name">ehola</field>
+        <field name="model">equipo.marcas</field>
+        <field name="arch" type="xml">
+            <list string="Marcas">
+                <field name="name"/>
+                <field name="codigo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario: cómo se ve la ficha de un Marca -->
+    <record id="No_importa" model="ir.ui.view">
+        <field name="name">formulario.loco.xd</field>
+        <field name="model">equipo.marcas</field>
+        <field name="arch" type="xml">
+            <form string="Marca">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. HP"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo" placeholder="EQ-0001"/>
+                        </group>
+                        <group>
+                            <field name="descripcion"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción: qué modelo abrir y con qué vistas.
+         El menú ④ la referencia por este id. -->
+    <record id="action_equipo_marcas" model="ir.actions.act_window">
+        <field name="name">Marcas</field>
+        <field name="res_model">equipo.marcas</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera marca para empezar a gestionar equipos.
+            </p>
+            <p>
+                Una marca es el icono comercial que representa a un equipo:
+                Hp, Dell, Env, etc
+            </p>
+        </field>
+    </record>
+
+    <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
+    <menuitem id="menu_equipo_marcas"
+              name="Marcas"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_marcas"
+              sequence="10"/>
+
+</odoo>
