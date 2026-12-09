@@ -18,3 +18,5 @@ class Etiqueta(models.Model):
     color = fields.Integer(
         string='Color'
     )
+    
+    codigo = fields.Char(string='Código de etiqueta')

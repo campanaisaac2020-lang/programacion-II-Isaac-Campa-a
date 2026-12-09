@@ -1,70 +1,66 @@
-<?xml version="1.0" encoding="utf-8"?>
-
 <odoo>
 
-<!-- ① Vista de lista de etiquetas -->
-<record id="equipo_prestamos_etiqueta_view_list" model="ir.ui.view">
-    <field name="name">equipo.prestamos.etiqueta.view.list</field>
-    <field name="model">equipo.prestamos.etiqueta</field>
-    <field name="arch" type="xml">
-        <list string="Etiquetas">
-            <field name="name"/>
-            <field name="descripcion"/>
-            <field name="color" widget="color"/>
-        </list>
-    </field>
-</record>
+    <!-- ① Vista de lista de etiquetas -->
+    <record id="equipo_prestamos_etiqueta_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.etiqueta.view.list</field>
+        <field name="model">equipo.prestamos.etiqueta</field>
+        <field name="arch" type="xml">
+            <list string="Etiquetas">
+                <field name="name"/>
+                <field name="codigo"/>
+                <field name="descripcion"/>
+            </list>
+        </field>
+    </record>
 
-<!-- ② Vista de formulario de etiquetas -->
-<record id="equipo_prestamos_etiqueta_view_form" model="ir.ui.view">
-    <field name="name">equipo.prestamos.etiqueta.view.form</field>
-    <field name="model">equipo.prestamos.etiqueta</field>
-    <field name="arch" type="xml">
-        <form string="Etiqueta">
-            <sheet>
+    <!-- ② Vista de formulario de etiquetas -->
+    <record id="equipo_prestamos_etiqueta_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.etiqueta.view.form</field>
+        <field name="model">equipo.prestamos.etiqueta</field>
+        <field name="arch" type="xml">
+            <form string="Etiqueta">
+                <sheet>
 
-                <div class="oe_title">
-                    <label for="name"/>
-                    <h1>
-                        <field name="name"
-                               placeholder="Ej. Informática"/>
-                    </h1>
-                </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="Ej. Informática"/>
+                        </h1>
+                    </div>
 
-                <group>
                     <group>
-                        <field name="descripcion"/>
+                        <group>
+                            <field name="codigo"/>
+                            <field name="descripcion"/>
+                        </group>
                     </group>
-                    <group>
-                        <field name="color" widget="color"/>
-                    </group>
-                </group>
 
-            </sheet>
-        </form>
-    </field>
-</record>
+                </sheet>
+            </form>
+        </field>
+    </record>
 
-<!-- ③ Acción de etiquetas -->
-<record id="action_equipo_prestamos_etiqueta" model="ir.actions.act_window">
-    <field name="name">Etiquetas</field>
-    <field name="res_model">equipo.prestamos.etiqueta</field>
-    <field name="view_mode">list,form</field>
-    <field name="help" type="html">
-        <p class="o_view_nocontent_smiling_face">
-            Todavía no hay etiquetas registradas.
-        </p>
-        <p>
-            Crea etiquetas para clasificar tus equipos.
-        </p>
-    </field>
-</record>
+    <!-- ③ Acción de etiquetas -->
+    <record id="action_equipo_prestamos_etiqueta" model="ir.actions.act_window">
+        <field name="name">Etiquetas</field>
+        <field name="res_model">equipo.prestamos.etiqueta</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aún no hay etiquetas registradas.
+            </p>
+            <p>
+                Registra etiquetas para organizar y clasificar los equipos.
+            </p>
+        </field>
+    </record>
 
-<!-- ④ Menú de etiquetas -->
-<menuitem id="menu_equipo_prestamos_etiqueta"
-          name="Etiquetas"
-          parent="menu_equipo_prestamos_root"
-          action="action_equipo_prestamos_etiqueta"
-          sequence="30"/>
+    <!-- ④ Menú de etiquetas -->
+    <menuitem id="menu_equipo_prestamos_etiqueta"
+              name="Etiquetas"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_etiqueta"
+              sequence="30"/>
 
 </odoo>
